@@ -5,7 +5,7 @@ int** generateMatrix(int n, int* returnSize, int** returnColumnSizes) {
 
     for ( int i = 0; i < n; i++ ) {
         m[i] = ( int* )malloc( n * sizeof( int ) );
-        (*returnColumnSizes)[i] = n;
+        ( *returnColumnSizes )[i] = n;
     }
     
     int sel = 0;
