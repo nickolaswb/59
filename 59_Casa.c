@@ -8,7 +8,7 @@ int** generateMatrix(int n, int* returnSize, int** returnColumnSizes) {
         ( *returnColumnSizes )[i] = n;
     }
     
-    int sel = 0;
+    int sel = 1;
     int a = 1;
     int linha = 0, col = 0;
     int c = 0, b = n - 1;
@@ -16,36 +16,36 @@ int** generateMatrix(int n, int* returnSize, int** returnColumnSizes) {
 
     while ( a <= n * n ) {
         switch ( sel ) {
-        case 0:
+        case 1:
             for ( col = e; col <= d; col++ ) {
                 m[c][col] = a++;
             }
             c++;
-            sel = 1;
+            sel = 2;
             break;
         
-        case 1:
+        case 2:
             for ( linha = c; linha <= b; linha++ ) {
                 m[linha][d] = a++;
             }
             d--;
-            sel = 2;
-            break;
-        
-        case 2: 
-            for ( col = d; col >= e; col-- ) {
-                m[b][col] = a++;
-            }
-            b--;
             sel = 3;
             break;
         
         case 3: 
+            for ( col = d; col >= e; col-- ) {
+                m[b][col] = a++;
+            }
+            b--;
+            sel = 4;
+            break;
+        
+        case 4: 
             for ( linha = b; linha >= c; linha-- ) {
                 m[linha][e] = a++;
             }
             e++;
-            sel = 0;
+            sel = 1;
             break;
       
 	}
