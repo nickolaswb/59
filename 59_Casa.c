@@ -1,10 +1,10 @@
 int** generateMatrix(int n, int* returnSize, int** returnColumnSizes) {
-    int** m = (int**)malloc(n * sizeof(int*));
+    int** m = ( int** )malloc( n * sizeof( int* ) );
     *returnSize = n;
-    *returnColumnSizes = (int*)malloc(n * sizeof(int));
+    *returnColumnSizes = ( int* )malloc( n * sizeof( int ) );
 
     for ( int i = 0; i < n; i++ ) {
-        m[i] = (int*)malloc( n * sizeof(int));
+        m[i] = ( int* )malloc( n * sizeof( int ) );
         (*returnColumnSizes)[i] = n;
     }
     
